@@ -1,0 +1,1204 @@
+<html style="width: 100%; margin: 0; padding: 0; flex-grow: 1">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp"
+    rel="stylesheet"
+  />
+</head>
+  
+  <style>
+    body{
+      background: url(images/vision-pro-back.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 0vw;
+      height: 0vh;
+    }
+    ::-webkit-scrollbar-track {
+      border-radius: 0px;
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(155, 155, 155);
+      border-radius: 0vw;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(110, 110, 110);
+    }
+  
+    .nav-main {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0;
+      height: fit-content;
+      border-right: 0.45mm solid rgb(239, 239, 239);
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+    }
+    .nav-title a{
+      font-family: "Major Mono Display";
+      font-size: 24px;
+      text-decoration: none;
+      color: white;
+      text-align: center;
+      width: 100%;
+      padding: 10px 15px;
+      padding-top: 25px;
+      box-sizing: border-box;
+    }
+    .nav-search {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+    #nav-search {
+      width: 100%;
+      font-size: 12px;
+      font-family: poppins;
+      padding: 6px 20px;
+      border-radius: 5mm;
+      background: white;
+      border: none;
+      outline: 0.35mm solid rgb(139, 139, 139);
+      box-sizing: border-box;
+    }
+    #nav-search:focus {
+      outline: 0.4mm solid rgb(17, 104, 190);
+    }
+    .nav-topics {
+      box-sizing: border-box;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .nav-primary {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: poppins;
+      padding-left: 16px;
+      color: black;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-primary::after {
+      position: absolute;
+      content: "expand_more";
+      font-family: "Material Icons";
+      right: 10px;
+      top: 50%;
+      transform: translate(0, -50%);
+      font-size: x-large;
+    }
+    .nav-primary.is-open::after {
+      position: absolute;
+      content: "expand_less";
+      font-family: "Material Icons";
+      right: 10px;
+      top: 50%;
+      transform: translate(0, -50%);
+      font-size: x-large;
+    }
+    .nav-primary span {
+      width: fit-content;
+      padding: 1px 8px;
+      border-radius: 3mm;
+      background: rgb(17, 104, 190);
+      color: white;
+    }
+    .nav-btn {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 10px;
+      padding-left: 28px;
+      font-size: 14px;
+      font-family: poppins;
+      text-decoration: none;
+      word-wrap: break-word;
+      height: fit-content;
+      color: black;
+    }
+    .nav-btn:hover {
+      color: rgb(255, 255, 255);
+      background: rgba(240, 228, 228, 0.308);
+      font-size: 18px;
+    }
+    .line {
+      width: 100%;
+      height: 0.35mm;
+      background: rgb(173, 173, 173);
+      margin: 10px 0;
+    }
+    .semi-circle {
+      position: fixed;
+      top: 50%;
+      left: -50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      border: 0.9mm dotted rgba(64, 198, 31, 0.231);
+      z-index: -1;
+    }
+    .nav-sec {
+      width: 96%;
+      box-shadow: 0 4px 8px rgba(54, 64, 67, 0.15),
+        0 1px 3px rgba(54, 64, 67, 0.3);
+      border-radius: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(238, 240, 241);
+      padding: 5px 0;
+      margin-bottom: 15px;
+      transition: 0.15s;
+    }
+    .nav-sec:hover {
+      box-shadow: 0 2px 4px rgba(54, 64, 67, 0.15),
+        0 1px 2px rgba(54, 64, 67, 0.3);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-in-out;
+      width: 100%;
+    }
+  </style>
+  <body style="width: 100%; padding: 0; margin: 0">
+    <div class="nav-main">
+      <div class="semi-circle"></div>
+      <div class="nav-title"><a href="index.html">Base de Dados</a>
+    </div>
+      <div class="nav-search">
+        <input
+          type="search"
+          name=""
+          id="nav-search"
+          placeholder="Buscar por..."
+          onkeyup="search()"
+        />
+      </div>
+      <div class="nav-topics">
+        <div class="nav-sec">
+          <span class="nav-primary"><span>CLASSE DE OFICIAIS SUPERIORES</span></span>
+          <div class="nav-links">
+            <a href="./pages/inputs.html" target="_blank" class="nav-btn"
+              >JENOVAL MUHONGO JOÃO</a
+            >
+          </div>
+        </div>
+        <div class="nav-sec">
+          <span class="nav-primary"><span>CLASSE DE OFICIAIS SUBALTERNOS</span></span>
+          <div class="nav-links">
+            <a href="./pages/m3_switch.html" target="_blank" class="nav-btn"
+              >António Raiumundo Sachimbudi</a
+            >
+            <a href="./pages/m3_button.html" target="_blank" class="nav-btn"
+              >Jermano Cambala Suenda</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Augusto Chikuambi</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Josefa da Conceição Quiilanda</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Trestricio C. Filipe de Almeida</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Nelson da Costa Soares</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Santos Zange Cangila</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Anselmo Conde Chimpolo</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Antonio Miguel Micolo</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Graça António Caianda</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Alberta Elisa Sojamba</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Joaquim Bumba</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Manuel José Yosso</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Sebastião Gaspar Monteiro</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Lopo Daniel Macedo</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >José Tomé Ndala</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Domingos Pedro Paulo</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >André Sousa</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Loivaldo Mauer da Fonseca Escorcio Policarpo</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >António Muamba</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Mário António Domingos</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Osvaldo Fonseca Serrote</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Fernando Fragoso Adão</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >Paulo Gomes</a
+            >
+            <a href="./pages/m3_menu.html" target="_blank" class="nav-btn"
+              >João Chiunde</a
+            >
+          </div>
+        </div>
+        <div class="nav-sec">
+          <span class="nav-primary"><span>CLASSE DE SUB-CHEFE</span></span>
+          <div class="nav-links">
+            <a href="./pages/nav_bar.html" target="_blank" class="nav-btn"
+              >OSVALDO JACINTO FORTUNATO</a
+            >
+            <a href="./pages/popup.html" target="_blank" class="nav-btn"
+              >Diogo Daniel M.Gonga</a
+            >
+
+            <a
+              href="./pages/internet_detection.html"
+              target="_blank"
+              class="nav-btn"
+              >Flávio Lourenço Grosso</a
+            >
+            <a href="./pages/notification.html" target="_blank" class="nav-btn"
+              >Feliciano Paquisi</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Inezia lovedia pereira Caetano</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Manuel Alexandre</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Pedro Lucas Pessoa</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Pedro Tange</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Pinto Dala Gomes</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Francisco Manuel A.da Costa</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Teresa Lubambo Caholo</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Samuel António Pedro</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Fernando Domingos Antonio</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Marcolino Francisco Manuel</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Catarina Almeida dos Santos</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Miguel António dos Santos Bento</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >António Serrote Gonga</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Heelton Gonçalves dos prazeres Fonseca</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Fernando Manuel Massuca</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Anabela Correia da Costa</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Angelino Félix</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Pite Agostinho Lionde</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Viega Victor F. Lombe</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Domingos Miguel Neto</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >João Elias Martins</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Nelson da  Costa Cruz</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Venceslau José P. Ambrosio </a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Jacinto Bumba Carlos Sebastião</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Elioth Leonildo Fernandes</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Ernesto Jorge Gangresso</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Berlindo de Jesus A. Francisco</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Santos Adao Francisco da Costa</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Rui Angelo António</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Sandra Gaspar Mateus</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Jeovany Patrick Cabaça de Olivrira</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Waston Sebastião M.Mendes</a
+            >
+            <a
+              href="./pages/collapsible-div.html"
+              target="_blank"
+              class="nav-btn"
+              >Jerson José de F. Pereira</a
+            >
+          </div>
+        </div>
+        <div class="nav-sec">
+          <span class="nav-primary"><span>CLASSE DE AGENTES</span></span>
+          <div class="nav-links">
+            <a href="./pages/flip_book.html" target="_blank" class="nav-btn"
+              >Antonio Antonio Ngueigingue</a
+            >
+            <a
+              href="./pages/ticket_booking.html"
+              target="_blank"
+              class="nav-btn"
+              >Alves da Costa Mendes</a
+            >
+            <a href="./pages/otp_generator.html" target="_blank" class="nav-btn"
+              >Alcides Luís Gomes</a
+            >
+            <a href="./pages/clock.html" target="_blank" class="nav-btn"
+              >Armindo C. Raúl Camueje</a
+            >
+            <a href="./pages/fitness_ui.html" target="_blank" class="nav-btn"
+              >Amadeu F. Pedro Paulo</a
+            >
+            <a href="./pages/pricing_plan.html" target="_blank" class="nav-btn"
+              >Alexandre Cambuta Galito</a
+            >
+            <a href="./pages/vision_pro_ui.html" target="_blank" class="nav-btn"
+              >António Martns Chicuata</a
+            >
+            <a href="./pages/rain_effect.html" target="_blank" class="nav-btn"
+              >Donizeth Daniela António</a
+            >
+            <a href="./pages/android_clock.html" target="_blank" class="nav-btn"
+              >Eduardo Bumba Correia</a
+            >
+            <a
+              href="./pages/android_pattern_lock.html"
+              target="_blank"
+              class="nav-btn"
+              >Felix Sebastião Camilo</a
+            >
+            <a href="./pages/stand_by_mode.html" target="_blank" class="nav-btn"
+              >Francisco Patrick J. de Oliveira</a
+            >
+            <a href="./pages/music_widget.html" target="_blank" class="nav-btn"
+              >Helio Orlando Goveia Barreira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Augusto Flavio Matias</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Raquel Cabedal Pinto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mario Eugenio Candido</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Jose</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião Pedro Antonio Miguel</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Samuel Domingos Mandenga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Vicente Joaquim Muhongo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Yuri A. M. S. Pontes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Luis Antonio da Costa</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Adilson Oliveira João</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Adriana Afonso Bassi</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Alvaro Ferreira Arcanjo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Ana Pimenta da Silva</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Andelson Lourenço</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Andre Abiud João Baptistas</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carla Beatriz Santos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carlos Manuel M. Caetano</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carlos Muanza Quipaca</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carlos Patricio Mario</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carlos Valssir Soares Baya</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carvalho Canivete Fulano</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Carlos Pedro Barros Pegado</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cassiane Firmino Mateus</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Catarina Denise C.de A. Mendes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Catarina J.M. dos Santos Paciente</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Catarina José Pinto </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Catarina Ruth Miguel</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cecilia Nasegunda Tchilomba</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cirilo E.M. Zacarias </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cláudia Custodia Quiantua Castelo </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cláudia M.C. Melo </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cláudio Condo Raimundo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cristina Nangueve Yere</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Cristovão Juscelino Luis</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Dail Miguel Campos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Daniel Francisco joão Chivala </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Daniel Inácio Sambimbi</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Daniel Jacinto Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Danilo Austero José Muatanga </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Danilson Gouveias Domingos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Dário Bevares Sungue</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >David Lísio Fragoso </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Dedaldino Evilísio S. da Silva </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Diassonama Tereza João Pedro </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Dorivaldo Augusto C.C Nogueira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Edna de Jesus Alberto Kupessa</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Eduarda Eunice Correia de Sousa </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Emanuela Lucimasia Miguel Pereira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Eduardo Mavunino Bengui</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Felisberto Pedro Lourenço </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Fernando Armindo Dala Gonga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Filomena António Inácio </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Helder da Costa Chicinio </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Helder Eduardo Domingos Joaquim</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Francisco De Carvalho</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Alberto Domingos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José António Bento dos Santos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José António Quipito</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Jose Antonio do Rosario Rodrigues</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Bernardo Tchimuco Bumba</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Camaeica da Costa </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Carlos da Cruz </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Carlos Vinte Hahú</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Fernando Muondo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >JJosé Figueiredo Afonso </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Filipe Miguel</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Francisco Sebastião</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Furtado Alberto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Henrique António Tati</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Joaquim Domingos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >José Joaquim Graça</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Jeovane Horácio Tinta </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Joviano José Pestanas Mingas </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Leandro Adilson Pereira Henriques</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Lezilei Ricardo Fernandes </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Liandro Gonçalo Manuel José</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Licítia Mariza Fernandes </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Lídia Gama Golombole</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Ligia da Silva Capaha Nzau</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Luisa Matias Abrantes Ração</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Lukénia Luisa Miguel dos Santos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Luquénia Gonçalves Boa Ventura</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Manuel Eduardo Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Manuel Esperança Vicene Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Márcia Manuel Miguel Dungue</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Márcia Sebastião Domingos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Márcio Antunes Macandi da Costa</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marco Alberto da Costa Kombo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marcos Inácio Matias Kassela </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marcos Mateus Quissanga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Margareth Carlos Teixeira </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Alberto Mateus </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Alexandre Manuel</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Antonio Vicente</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Camués Albano Vunge</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria  Céu Chimboto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Clara Francisco Quissange</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Da Conceição B. Dos Santos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Da Conceição D. Agostinho</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Da Conceição Gaspar Cadixe</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Da Conceição Q. Malalo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Matias Sabeste</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Morena Fonseca Soares</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Rosa Lopes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maria Tomás Januário Ernesto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana Adelino Mateus Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana Amado Bravo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana António Pedro</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana Chilea Chicondi Pires</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana Isabel Bazão Pahila</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariana Jose Domingos Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariano António Pedro</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mariel Mário Bernado Lourenço</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marildo Manuel Martins Catraio</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marilia Cristovão Teixeira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marinela João Banha</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Marinete Celestino Figueira Baila</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Alberto Mateus Adão</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário António Fortes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário António Ribas</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Da Silva Morais</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Domingos Serrote Gonga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Faustino Fernandes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Filipe Dias Dos Santos Ferreira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Francisco Carvalho Ambrósio</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Gelson Da Silveira C. Dos Santos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Jardel Da Silva Simões </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Jorge Celestino Paulo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário José Hebo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Martins Miguel Mulemela</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Paulo Miguel Neto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Pinto Bunga Massunga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mário Rafael Penelas Domingos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Martins Francisco Da Silva Himbino</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Martins João Pedro Miguel</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Massamba Kassemua Domingos </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Massamba Nicolau Gomes Domingos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mateus Agostinho Da Silva</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mateus Cesar Firmino Ferreira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              > Mateus Edivandre A. De Carvalho</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mateus De Oliveira Costa</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mateus José Domingos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mateus Raimundo Cândido Dambi</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Matias Gonçalves Da Silva</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Matias Gonçalves Neto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Maura Branca Augusto Alexandre</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mauria lukenya Figueiredo Dias</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mauro Alberto Van-Dúnem</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mauro Bruno De Carvalho</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mauro Da Conceição Jeremias</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Mauro De Sousa Gaspar</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Nelito Victoriano João</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Patrick Kavungu Ndenga André</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Correia Tavares Koffi</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Domingos Igraça</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Eduardo Francisco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Eduardo Valentim</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Francisco Fernandes</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Francisco Kalei Augusto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pedro Tchipango Jamba</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              > Pedro Van-Dúnem António</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Pelágia Da Graça Cufuta Muanda</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Peterson Luciano Basílio André</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Potenciana Beatriz Junga</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Potenciana Ntumba Cardoso</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Portacio Bruno Lenuati Chaves</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Priscila Carina Mendes Tavares</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Rina Patricia Correia Lopes Teixeira</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Rita Adriano Da Silva</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Rita Solange Xavier Figueiredo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Roberto Varik De Jesus Cristovão</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Rodrigues Fernando Franco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sabina Sara Manuela</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Santa Paciência Bravo Jacinto</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Santa Paula Lobo Bernardo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Santiago Alfredo António</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Santo Vunge Domingos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Santos Kadikoko Lela</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião Janeque Miguel Nkutxi</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião Da Costa Matias</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião Gaspar Garcia</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião João Samuel Carlos</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sebastião Tange</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Selma De L. C. de Oliveira Bento</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sérgio Cortez Alexandre </a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Sérgio Pedro Morais Sampaio</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Siloé Mendes De Araújo</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Silva João Capata</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Silvestre De Oliveira Vasco</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Solange Francisco Andre</a
+            >
+            <a href="./pages/pixel_watch.html" target="_blank" class="nav-btn"
+              >Silvetanio Ernesto Mateus Bonifácio</a
+            >
+        
+          </div>
+        </div>
+        <br />
+        <br />
+      </div>
+    </div>
+    <script>
+      var accordions = document.getElementsByClassName("nav-primary");
+
+      for (var i = 0; i < accordions.length; i++) {
+        accordions[i].onclick = function () {
+          this.classList.toggle("is-open");
+          var content = this.nextElementSibling;
+          if (content.style.maxHeight) {
+            // accordion is currently open, so close it
+            content.style.maxHeight = null;
+          } else {
+            // accordion is currently closed, so open it
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        };
+      }
+
+      function reveal() {
+        for (var i = 0; i < accordions.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = accordions[i].getBoundingClientRect().top;
+          elementTop = Math.round(elementTop);
+          console.log(elementTop);
+          if (elementTop > windowHeight - 100) {
+            if (accordions[i].classList.contains("is-open")) {
+              accordions[i].click();
+            }
+          } else {
+            if (accordions[i].classList.contains("is-open")) {
+            } else {
+              accordions[i].click();
+            }
+          }
+        }
+      }
+      setTimeout(() => {
+        for (var i = 0; i < accordions.length; i++) {
+          accordions[i].click();
+          accordions[i].click();
+        }
+        let navs = document.querySelectorAll(".nav-sec");
+        let he = 0;
+        navs.forEach((item) => {
+          he += item.clientHeight;
+          he += 30;
+        });
+        document.querySelector(".nav-topics").style.height = he + "px";
+      }, 200);
+
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      function search() {
+        let searchVal = document.getElementById("nav-search").value;
+        let up = searchVal.toUpperCase();
+        let searchArray = document.querySelectorAll(".nav-btn");
+        for (var i = 0; i < searchArray.length; i++) {
+          let content = searchArray[i].innerHTML.toUpperCase();
+          if (content.indexOf(up) == -1) {
+            searchArray[i].style.display = "none";
+          } else {
+            searchArray[i].style.display = "block";
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
